@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<title>Mercado Radar</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Mercado <span>Radar</span></h1>
+    <div class="live"><i class="dot off" id="dot"></i><span id="status">conectando…</span></div>
+    <button class="iconbtn" id="btnCfg" aria-label="Configurações">⚙</button>
+  </div>
+  <div class="row" id="mkts"></div>
+  <div class="row" id="tfs"></div>
+</header>
+
+<main>
+  <div class="disc">Ferramenta educacional de análise técnica. Os níveis são calculados por regras matemáticas e <b>não são recomendação de investimento</b>. Operar envolve risco de perda. Use sempre stop.</div>
+  <div id="list"></div>
+</main>
+
+<section id="detail" aria-hidden="true">
+  <div class="bar">
+    <button class="iconbtn" id="back" aria-label="Voltar">←</button>
+    <h2 id="dTitle"></h2>
+    <span class="badge" id="dBadge"></span>
+  </div>
+  <div class="wrap">
+    <div class="row" id="dTfs" aria-label="Tempo gráfico"></div>
+    <div class="tools">
+      <span class="tl">Análises no gráfico</span>
+      <button class="mini" id="lAll">Todas</button>
+      <button class="mini" id="lNone">Limpar</button>
+    </div>
+    <div class="row" id="dLayers" aria-label="Análises"></div>
+    <div id="chartBox"><canvas id="cv"></canvas><div id="cvMsg"></div></div>
+    <div class="tools">
+      <span class="tl">Arraste para mover · pince ou roda para zoom · toque para ver os valores</span>
+    </div>
+    <div class="zoombar">
+      <button class="mini" id="zOut" aria-label="Diminuir zoom">−</button>
+      <button class="mini" id="zIn" aria-label="Aumentar zoom">+</button>
+      <button class="mini" id="zBack" aria-label="Voltar no tempo">◀</button>
+      <button class="mini" id="zFwd" aria-label="Avançar no tempo">▶</button>
+      <button class="mini" id="zReset">Ir ao presente</button>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div id="dBody"></div>
+  </div>
+</section>
+
+<dialog id="cfg">
+  <h2 style="margin:0 0 4px;font-size:18px">Configurações</h2>
+  <div class="sw"><span>Modo demonstração (dados simulados)</span><input type="checkbox" id="cDemo"></div>
+  <div class="hint">Use para testar sem chaves. Cripto funciona em tempo real sem chave.</div>
+  <label>Token brapi.dev (B3, opcional)</label>
+  <input type="password" id="cBrapi" placeholder="token gratuito em brapi.dev">
+  <label>Chave Twelve Data (ações EUA)</label>
+  <input type="password" id="cTd" placeholder="chave gratuita em twelvedata.com">
+  <label>Adicionar par de cripto</label>
+  <div style="display:flex;gap:8px"><select id="cAdd"></select><button class="btn sec" id="cAddBtn" type="button">+ Adicionar</button></div>
+  <div class="hint">Qualquer par da Binance funciona se você digitar na lista abaixo (ex.: <code>RENDERUSDT,crypto</code>).</div>
+  <label>Ativos monitorados (um por linha: SÍMBOLO, mercado crypto|b3|us)</label>
+  <textarea id="cWl" style="min-height:140px"></textarea>
+  <div class="hint">Ex.: <code>BTCUSDT,crypto</code> · <code>WEGE3,b3</code> · <code>AMZN,us</code></div>
+  <button class="btn sec" id="cReset" type="button" style="margin-top:8px;min-height:36px;font-size:12px">Restaurar lista padrão</button>
+  <label>Atualização das ações (segundos)</label>
+  <input type="text" id="cPoll" inputmode="numeric">
+  <div class="sw"><span>Notificar novos sinais</span><input type="checkbox" id="cNotif"></div>
+  <div class="sw"><span>Tema claro</span><input type="checkbox" id="cLight"></div>
+  <div class="btns"><button class="btn sec" id="cCancel">Cancelar</button><button class="btn" id="cSave">Salvar</button></div>
+</dialog>
+
+<script src="analysis.js"></script>
+<script src="data.js"></script>
+<script src="chart.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
